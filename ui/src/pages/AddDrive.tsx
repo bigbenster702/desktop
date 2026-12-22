@@ -556,7 +556,7 @@ export default function AddDrive({ mode = "add" }: AddDriveProps) {
                       }}
                     />
                     {folderNotEmpty && (
-                      <Alert severity="error" sx={{ mt: -1 }}>
+                      <Alert severity="info" sx={{ mt: -1 }}>
                         {t("addDrive.folderNotEmpty")}
                       </Alert>
                     )}
@@ -568,7 +568,6 @@ export default function AddDrive({ mode = "add" }: AddDriveProps) {
                   variant="contained"
                   size="large"
                   fullWidth
-                  disabled={folderNotEmpty}
                 >
                   {isReauthorize ? t("addDrive.reauthorizeConfirm") : t("addDrive.finish")}
                 </Button>

@@ -169,6 +169,22 @@ impl InventoryDb {
             .context("Failed to count active tasks")
     }
 
+    /// Whether a pending or running task works on exactly this path.
+    pub fn has_active_task(&self, drive_id: &str, path: &str) -> Result<bool> {
+        let mut conn = self.connection()?;
+        let count: i64 = task_queue_dsl::task_queue
+            .filter(task_queue_dsl::drive_id.eq(drive_id))
+            .filter(task_queue_dsl::local_path.eq(path))
+            .filter(
+                task_queue_dsl::status
+                    .eq_any([TaskStatus::Pending.as_str(), TaskStatus::Running.as_str()]),
+            )
+            .count()
+            .get_result(&mut conn)
+            .context("Failed to query tasks by path")?;
+        Ok(count > 0)
+    }
+
     /// Query recent tasks for status summary.
     /// Returns up to 25 pending/running tasks and up to 25 completed/failed/cancelled tasks,
     /// ordered by updated_at descending.

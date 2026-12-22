@@ -16,7 +16,7 @@
     "localPathPlaceholder": "C:\\CloudDrive",
     "browse": "찾아보기",
     "selectFolder": "폴더 선택",
-    "folderNotEmpty": "선택한 폴더가 비어 있지 않습니다. 빈 폴더를 선택해 주세요.",
+    "folderNotEmpty": "이 폴더에는 이미 파일이 있습니다. Cloudreve에 아직 없는 파일은 업로드됩니다. Cloudreve에 이름은 같지만 내용이 다른 파일이 있으면 둘 다 유지됩니다.",
     "finish": "완료",
     "settingUp": "설정 중...",
     "successTitle": "설정 완료!",

@@ -1236,7 +1236,7 @@ impl Mount {
                     plan,
                 );
             }
-        } else if remote.size > 0 && plan.keeps_local(path) {
+        } else if plan.keeps_local(path) {
             plan.actions.push(SyncAction::Hydrate { path: path.clone() });
         }
     }
@@ -1296,15 +1296,77 @@ impl Mount {
             return;
         }
 
+        if inventory.is_none() && !local.is_placeholder() {
+            self.plan_existing_file(path, remote, local, plan);
+            return;
+        }
+
         // Nobody reported an edit that was made while the app was closed
         let edited = !local.is_placeholder() || !local.in_sync();
         if !etag_match || !modify_date_match || edited {
             self.plan_file_actions(path, remote, local, inventory, plan);
-        } else if local.partial_on_disk()
-            && local.file_size != Some(0)
-            && plan.keeps_local(path)
-        {
+        } else if local.partial_on_disk() && plan.keeps_local(path) {
             plan.actions.push(SyncAction::Hydrate { path: path.clone() });
+        }
+    }
+
+    /// A file that is here and in the cloud but was never synced, like one that was in the folder
+    /// before it became the sync folder. Neither copy is overwritten.
+    ///
+    /// shortcut: the server has no file hashes, so a copy with the same content but another
+    /// modified time is kept twice. Compare the contents if that turns out to be common.
+    fn plan_existing_file(
+        &self,
+        path: &PathBuf,
+        remote: &FileResponse,
+        local: &LocalFileInfo,
+        plan: &mut SyncPlan,
+    ) {
+        let uploading = match path.to_str() {
+            Some(path) => self.inventory.has_active_task(self.task_queue.drive_id(), path),
+            None => Ok(false),
+        };
+        match uploading {
+            // This app uploads it right now, and the cloud already lists it
+            Ok(true) => plan.actions.push(SyncAction::QueueUpload {
+                path: path.clone(),
+                reason: UploadReason::RemoteMismatch,
+            }),
+            Ok(false) => {
+                let same_time = remote
+                    .updated_at
+                    .parse::<DateTime<Utc>>()
+                    .ok()
+                    .zip(local.last_modified)
+                    .is_some_and(|(remote, local)| {
+                        (DateTime::<Utc>::from(local) - remote).num_seconds().abs() <= 1
+                    });
+                if same_time && local.file_size == u64::try_from(remote.size).ok() {
+                    plan.actions.push(SyncAction::UpdateInventoryFromRemote {
+                        path: path.clone(),
+                        remote: remote.clone(),
+                        invalidate_all: false,
+                    });
+                    return;
+                }
+                let renamed = generate_conflict_path(path);
+                plan.actions.push(SyncAction::RenameLocalWithConflict {
+                    original: path.clone(),
+                    renamed: renamed.clone(),
+                });
+                plan.actions.push(SyncAction::QueueUpload {
+                    path: renamed,
+                    reason: UploadReason::RemoteMissing,
+                });
+                self.plan_create(path, remote, plan);
+            }
+            Err(err) => tracing::warn!(
+                target: "drive::sync",
+                id = %self.id,
+                path = %path.display(),
+                error = ?err,
+                "Skipping a file that is here and in the cloud"
+            ),
         }
     }
 
@@ -1393,7 +1455,7 @@ impl Mount {
                 // before the new version is filled in.
                 invalidate_all: keeps_local || !local.partial_on_disk(),
             });
-            if keeps_local && remote.size > 0 {
+            if keeps_local {
                 plan.actions.push(SyncAction::Hydrate { path: path.clone() });
             }
         }

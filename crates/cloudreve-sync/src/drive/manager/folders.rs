@@ -244,6 +244,12 @@ impl DriveManager {
         if let Some(used) = used.iter().find(|used| overlaps(used, path)) {
             bail!(t!("localPathOverlaps", "path" => used.display()).to_string());
         }
+        // Any files in the folder are uploaded, so not a whole disk or everything of a user
+        let lower = |path: &Path| PathBuf::from(path.to_string_lossy().to_lowercase());
+        let home = dirs::home_dir().map(|home| lower(&home)).unwrap_or_default();
+        if path.parent().is_none() || (home.parent().is_some() && home.starts_with(lower(path))) {
+            bail!(t!("folderTooBroad", "path" => path.display()).to_string());
+        }
         if let Some(format) = unsupported_format(path) {
             bail!(t!("diskFormatNotSupported", "format" => format).to_string());
         }

@@ -16,7 +16,7 @@
     "localPathPlaceholder": "C:\\CloudDrive",
     "browse": "Parcourir",
     "selectFolder": "Sélectionner un dossier",
-    "folderNotEmpty": "Le dossier sélectionné n'est pas vide. Veuillez choisir un dossier vide.",
+    "folderNotEmpty": "Ce dossier contient déjà des fichiers. Ceux qui ne sont pas encore dans Cloudreve seront envoyés. Si Cloudreve a un autre fichier portant le même nom, les deux sont conservés.",
     "finish": "Terminer",
     "settingUp": "Configuration en cours...",
     "successTitle": "Terminé !",

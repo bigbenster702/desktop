@@ -16,7 +16,7 @@
     "localPathPlaceholder": "C:\\CloudDrive",
     "browse": "Examinar",
     "selectFolder": "Seleccionar carpeta",
-    "folderNotEmpty": "La carpeta seleccionada no está vacía. Por favor, elija una carpeta vacía.",
+    "folderNotEmpty": "Esta carpeta ya tiene archivos. Los que aún no están en Cloudreve se subirán. Si Cloudreve tiene un archivo distinto con el mismo nombre, se conservan ambos.",
     "finish": "Finalizar",
     "settingUp": "Configurando...",
     "successTitle": "¡Listo!",

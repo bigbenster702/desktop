@@ -16,7 +16,7 @@
     "localPathPlaceholder": "C:\\CloudDrive",
     "browse": "Обзор",
     "selectFolder": "Выбрать папку",
-    "folderNotEmpty": "Выбранная папка не пуста. Пожалуйста, выберите пустую папку.",
+    "folderNotEmpty": "В этой папке уже есть файлы. Файлы, которых ещё нет в Cloudreve, будут загружены. Если в Cloudreve есть другой файл с тем же именем, сохранятся оба.",
     "finish": "Готово",
     "settingUp": "Настройка...",
     "successTitle": "Готово!",

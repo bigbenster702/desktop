@@ -187,9 +187,6 @@ export function SyncFolderDialog({ drive, onClose, onAdded }: {
     setSaving(true);
     setError(null);
     try {
-      if (!(await invoke<boolean>("is_dir_empty", { path: localPath }))) {
-        throw t("addDrive.folderNotEmpty");
-      }
       await invoke("add_synced_folder", { driveId: drive.id, name, remotePath, localPath });
       onAdded();
     } catch (error) {

@@ -16,7 +16,7 @@
     "localPathPlaceholder": "C:\\CloudDrive",
     "browse": "Durchsuchen",
     "selectFolder": "Ordner auswählen",
-    "folderNotEmpty": "Der ausgewählte Ordner ist nicht leer. Bitte wählen Sie einen leeren Ordner.",
+    "folderNotEmpty": "Dieser Ordner enthält bereits Dateien. Dateien, die noch nicht in Cloudreve sind, werden hochgeladen. Hat Cloudreve eine andere Datei mit demselben Namen, werden beide behalten.",
     "finish": "Fertig",
     "settingUp": "Einrichtung läuft...",
     "successTitle": "Fertig!",

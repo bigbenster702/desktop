@@ -491,6 +491,18 @@ diskFormatNotSupported:
   ru: "Windows может синхронизировать только диски NTFS, а этот использует %{format}. Выберите папку на другом диске или переформатируйте этот в NTFS (все данные на нём будут удалены)."
   pl: "Windows może synchronizować tylko z dyskami NTFS, a ten używa %{format}. Wybierz folder na innym dysku lub sformatuj ten jako NTFS (spowoduje to usunięcie całej zawartości)."
   it: "Windows può sincronizzare solo con dischi NTFS, ma questo usa %{format}. Scegli una cartella su un altro disco o riformatta questo in NTFS (tutto il contenuto verrà cancellato)."
+folderTooBroad:
+  en-US: "%{path} holds too much to sync as a whole. Choose a folder inside it."
+  zh-CN: "%{path} 包含的内容太多，无法整体同步。请选择其中的一个文件夹。"
+  zh-TW: "%{path} 包含的內容太多，無法整體同步。請選擇其中的一個資料夾。"
+  ja: "%{path} は内容が多すぎるため、まるごと同期できません。その中のフォルダを選んでください。"
+  de: "%{path} enthält zu viel, um als Ganzes synchronisiert zu werden. Wählen Sie einen Ordner darin."
+  fr: "%{path} contient trop de choses pour être synchronisé en entier. Choisissez un dossier à l'intérieur."
+  es: "%{path} contiene demasiado para sincronizarlo entero. Elija una carpeta dentro de él."
+  ko: "%{path}에는 너무 많은 항목이 있어 통째로 동기화할 수 없습니다. 그 안의 폴더를 선택하세요."
+  ru: "%{path} содержит слишком много, чтобы синхронизировать его целиком. Выберите папку внутри него."
+  pl: "%{path} zawiera zbyt wiele, aby synchronizować go w całości. Wybierz folder wewnątrz niego."
+  it: "%{path} contiene troppo per essere sincronizzato per intero. Scegli una cartella al suo interno."
 excludedFilesKeptTitle:
   en-US: "Some files were kept"
   zh-CN: "部分文件已保留"

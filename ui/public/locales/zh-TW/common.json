@@ -16,7 +16,7 @@
     "localPathPlaceholder": "C:\\CloudDrive",
     "browse": "瀏覽",
     "selectFolder": "選擇資料夾",
-    "folderNotEmpty": "所選資料夾不為空，請選擇一個空資料夾。",
+    "folderNotEmpty": "此資料夾中已有檔案。Cloudreve 中還沒有的檔案將會上傳。如果 Cloudreve 中有同名但內容不同的檔案，兩者都會保留。",
     "finish": "完成",
     "settingUp": "正在設定中...",
     "successTitle": "設定完成！",

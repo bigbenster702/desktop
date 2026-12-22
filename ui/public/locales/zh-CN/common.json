@@ -75,7 +75,7 @@
     "localPathPlaceholder": "C:\\CloudDrive",
     "browse": "浏览",
     "selectFolder": "选择文件夹",
-    "folderNotEmpty": "所选文件夹不为空，请选择一个空文件夹。",
+    "folderNotEmpty": "此文件夹中已有文件。Cloudreve 中还没有的文件将会上传。如果 Cloudreve 中有同名但内容不同的文件，两者都会保留。",
     "finish": "完成",
     "settingUp": "正在配置中...",
     "successTitle": "设置完成！",
